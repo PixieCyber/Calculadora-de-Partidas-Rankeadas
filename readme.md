@@ -1,31 +1,54 @@
-# ⚔️ Ranked Quest — Classificador de Heróis
+<h1 align="center">⚔️ Ranked Quest</h1>
 
-\<p align="center">
-&#x20; \<strong>Descubra seu nível, acompanhe sua evolução e conquiste seu lugar no ranking!\</strong>
-\</p>
+<p align="center">
+  <strong>Classificador de Heróis — descubra seu nível, acompanhe sua evolução e conquiste seu lugar no ranking!</strong>
+</p>
 
-\<p align="center">
-&#x20; 🎮 Projeto desenvolvido com HTML, CSS e JavaScript.
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-8A2BE2?style=for-the-badge" alt="Status: em desenvolvimento">
+</p>
+
+<p align="center">
+  <a href="#-sobre-o-projeto">Sobre</a> •
+  <a href="#-funcionalidades">Funcionalidades</a> •
+  <a href="#-sistema-de-ranks">Ranks</a> •
+  <a href="#-como-executar">Como executar</a> •
+  <a href="#-estrutura-do-projeto">Estrutura</a> •
+  <a href="#-roadmap">Roadmap</a>
+</p>
 
 ---
 
 ## 🏰 Sobre o projeto
 
-**Ranked Quest** é uma aplicação web inspirada em sistemas de classificação de jogos competitivos e universos RPG.
+**Ranked Quest** é uma aplicação web inspirada nos sistemas de classificação dos jogos competitivos e no universo dos RPGs.
 
-O projeto permite que o jogador informe seu nome, quantidade de vitórias e derrotas para calcular seu saldo e descobrir seu nível no ranking.
+O jogador informa o **nome**, a quantidade de **vitórias** e de **derrotas**. A aplicação calcula o **saldo de vitórias** (`vitórias − derrotas`), descobre o nível correspondente no ranking e exibe a **insígnia** do herói.
 
-Cada classificação possui uma insígnia própria, tornando a experiência mais visual e imersiva.
+Cada classificação tem uma insígnia própria, o que torna a experiência mais visual e imersiva.
 
-Este projeto foi desenvolvido como exercício prático de lógica de programação e desenvolvimento web.
+> 🎓 Projeto criado como exercício prático de lógica de programação e desenvolvimento web.
+
+## 🖼️ Preview
+
+![alt text](image.png)
+![alt text](image-1.png)
 
 ## ✨ Funcionalidades
 
-- [x] Estrutura da interface com HTML5.
+**Já implementado**
+
+- [x] Estrutura da interface com HTML5 semântico.
 - [x] Identidade visual temática de RPG.
 - [x] Estilização responsiva com CSS3.
-- [ ] Formulário para inserir os dados do jogador.
+
+**Em andamento**
+
+- [ ] Formulário para inserir nome, vitórias e derrotas.
 - [ ] Cálculo automático do saldo de vitórias.
 - [ ] Classificação automática do herói.
 - [ ] Exibição da insígnia correspondente ao rank.
@@ -33,33 +56,39 @@ Este projeto foi desenvolvido como exercício prático de lógica de programaç�
 
 ## 🏆 Sistema de Ranks
 
-|   Vitórias  | Classificação |
-| :---------: | :-----------: |
-|    Até 10   |    ⚙️ Ferro   |
-|   11 – 20   |   🥉 Bronze   |
-|   21 – 50   |    🥈 Prata   |
-|   51 – 80   |    🥇 Ouro    |
-|   81 – 90   |  💎 Diamante  |
-|   91 – 100  |  👑 Lendário  |
-| 101 ou mais |   🔥 Imortal  |
+A classificação é feita pelo **saldo de vitórias** (`vitórias − derrotas`).
 
-## 🛠️ Tecnologias utilizadas
+| Saldo de vitórias | Classificação |
+| :---------------: | :-----------: |
+|      Até 10       |   ⚙️ Ferro    |
+|      11 – 20      |   🥉 Bronze   |
+|      21 – 50      |   🥈 Prata    |
+|      51 – 80      |   🥇 Ouro     |
+|      81 – 90      |  💎 Diamante  |
+|     91 – 100      |  👑 Lendário  |
+|    101 ou mais    |   🔥 Imortal  |
 
-\<p>   \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5">   \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3">   \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript">   \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"> \</p>
+### Exemplo
+
+```js
+const vitorias = 60;
+const derrotas = 15;
+const saldo = vitorias - derrotas; // 45
+
+// 45 está entre 21 e 50 → 🥈 Prata
+```
 
 ## 🧠 Conceitos de programação praticados
 
-Durante o desenvolvimento, são trabalhados conceitos fundamentais:
-
-- Variáveis e constantes.
-- Operadores aritméticos.
-- Funções e parâmetros.
-- Estruturas condicionais (`if`, `else if`, `else`).
-- Estruturas de repetição (`for`).
-- Arrays e objetos.
-- Manipulação do DOM.
-- Eventos e formulários.
-- Template literals.
+- Variáveis e constantes
+- Operadores aritméticos
+- Funções e parâmetros
+- Estruturas condicionais (`if`, `else if`, `else`)
+- Estruturas de repetição (`for`)
+- Arrays e objetos
+- Manipulação do DOM
+- Eventos e formulários
+- Template literals
 
 ## 📁 Estrutura do projeto
 
@@ -84,45 +113,49 @@ ranked-quest/
 
 ## 🚀 Como executar
 
-1. Clone este repositório:
+1. Clone o repositório:
 
-```bash
-git clone https://github.com/SEU-USUARIO/ranked-quest.git
-```
+   ```bash
+   git clone https://github.com/PixieCyber/ranked-quest.git
+   ```
 
-2. Acesse a pasta:
+2. Acesse a pasta do projeto:
 
-```bash
-cd ranked-quest
-```
+   ```bash
+   cd ranked-quest
+   ```
 
 3. Abra o arquivo `index.html` no navegador.
 
-Você também pode utilizar a extensão **Live Server** no Visual Studio Code para executar o projeto durante o desenvolvimento.
+💡 **Dica:** durante o desenvolvimento, use a extensão **Live Server** do Visual Studio Code para recarregar a página automaticamente a cada alteração.
 
 ## 🎨 Identidade visual
 
-A interface utiliza uma estética inspirada em RPG medieval e fantasia sombria, com:
+A interface segue uma estética de RPG medieval com toques de fantasia sombria:
 
-- Fundo escuro em tons de roxo.
-- Detalhes luminosos e efeitos mágicos.
-- Elementos metálicos e dourados.
-- Insígnias exclusivas para cada classificação.
+- 🟣 Fundo escuro em tons de roxo
+- ✨ Detalhes luminosos e efeitos mágicos
+- 🟡 Elementos metálicos e dourados
+- 🛡️ Insígnias exclusivas para cada classificação
+
+## 🗺️ Roadmap
+
+- [ ] Validação do formulário (campos vazios e valores negativos)
+- [ ] Animação ao revelar o rank
+- [ ] Histórico de heróis consultados (`localStorage`)
+- [ ] Barra de progresso até o próximo rank
+- [ ] Modo claro/escuro
 
 ## 📌 Status do projeto
 
-\<em>Em desenvolvimento\</em>
-
-O Ranked Quest está sendo construído gradualmente como parte da minha jornada de aprendizado em JavaScript e desenvolvimento web.
-
-Novas funcionalidades e melhorias visuais serão adicionadas conforme a evolução do projeto.
+🚧 **Em desenvolvimento** — o Ranked Quest está sendo construído aos poucos, como parte da minha jornada de aprendizado em JavaScript e desenvolvimento web. Novas funcionalidades e melhorias visuais serão adicionadas conforme o projeto evolui.
 
 ---
 
-\<p align="center">
-&#x20; Desenvolvido com 💜 e ☕
-\</p>
+<p align="center">
+  Desenvolvido com 💜 e ☕
+</p>
 
-\<p align="center">
-&#x20; \<strong>Ranked Quest — Sua jornada começa aqui.\</strong>
-\</p>
+<p align="center">
+  <strong>Ranked Quest — Sua jornada começa aqui.</strong>
+</p>
