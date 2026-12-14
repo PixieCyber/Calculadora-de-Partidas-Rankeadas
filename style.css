@@ -1,0 +1,357 @@
+
+/* =================================
+   RANKED QUEST
+   DARK FANTASY RPG INTERFACE
+================================= */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #100D1C;
+    --surface: #1C1730;
+    --surface-light: #28203F;
+
+    --primary: #9B6DFF;
+    --primary-dark: #7044D8;
+
+    --gold: #E7B85C;
+    --gold-light: #FFE1A0;
+
+    --text: #F5F0FF;
+    --text-muted: #A69DBB;
+
+    --border: rgba(183, 151, 255, 0.18);
+}
+
+/* BODY */
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(120, 70, 200, 0.25),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(100, 50, 180, 0.15),
+            transparent 35%
+        ),
+        var(--background);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    padding: 55px 20px 35px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 8px;
+
+    background: linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold),
+        #B982FF
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 35px rgba(155, 109, 255, 0.25);
+}
+
+.header p {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: min(100% - 32px, 520px);
+    margin: 20px auto 60px;
+}
+
+/* CALCULATOR */
+
+.calculator,
+.result {
+    background: linear-gradient(
+        145deg,
+        rgba(40, 32, 63, 0.95),
+        rgba(25, 19, 43, 0.98)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* DECORATIVE LIGHT */
+
+.calculator::before,
+.result::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),
+        var(--gold),
+        transparent
+    );
+}
+
+/* SECTION HEADER */
+
+.section-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2,
+.result h2 {
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* FORM */
+
+#ranking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 16px;
+
+    background: rgba(12, 9, 23, 0.75);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-size: 1rem;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #716985;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(155, 109, 255, 0.12),
+        0 0 20px rgba(155, 109, 255, 0.12);
+}
+
+/* BUTTON */
+
+#calculate-button {
+    margin-top: 10px;
+    padding: 17px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px rgba(112, 68, 216, 0.3);
+
+    transition: 0.3s;
+}
+
+#calculate-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(155, 109, 255, 0.4);
+}
+
+#calculate-button:active {
+    transform: scale(0.98);
+}
+
+/* RESULT */
+
+.result {
+    margin-top: 25px;
+    text-align: center;
+    animation: appear 0.5s ease;
+}
+
+.result h2 {
+    margin-bottom: 25px;
+}
+
+.rank-image {
+    width: 170px;
+    height: 170px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        circle,
+        rgba(155, 109, 255, 0.18),
+        transparent 70%
+    );
+}
+
+.rank-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 20px rgba(155, 109, 255, 0.35)
+    );
+}
+
+#result-name {
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+}
+
+.result p {
+    color: var(--text-muted);
+    margin: 12px 0;
+}
+
+.result strong {
+    color: var(--text);
+}
+
+/* FOOTER */
+
+.footer {
+    width: 100%;
+    padding: 20px;
+    margin-top: auto;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding-top: 40px;
+    }
+
+    .header h1 {
+        letter-spacing: 4px;
+    }
+
+    .calculator,
+    .result {
+        padding: 25px 20px;
+    }
+
+    .section-header h2,
+    .result h2 {
+        font-size: 1.35rem;
+    }
+
+    .rank-image {
+        width: 140px;
+        height: 140px;
+    }
+}

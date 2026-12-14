@@ -1,1 +1,106 @@
-rfferferf
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Calcule seu saldo de vitórias e descubra seu nível no ranking de heróis.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Ranked Quest | Classificador de Heróis</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>RANKED QUEST</h1>
+        <p>Descubra sua posição no ranking de heróis</p>
+    </header>
+
+    <main class="container">
+
+        <section class="calculator">
+
+            <div class="section-header">
+                <h2>Classificação de Herói</h2>
+                <p>Informe seus resultados de batalha</p>
+            </div>
+
+            <form id="ranking-form">
+
+                <div class="form-group">
+                    <label for="player-name">Nome do Herói</label>
+                    <input
+                        type="text"
+                        id="player-name"
+                        placeholder="Digite seu nome"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="victories">Vitórias</label>
+                    <input
+                        type="number"
+                        id="victories"
+                        placeholder="Quantidade de vitórias"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="defeats">Derrotas</label>
+                    <input
+                        type="number"
+                        id="defeats"
+                        placeholder="Quantidade de derrotas"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="calculate-button">
+                    CALCULAR RANKING
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="result" id="result" hidden>
+
+            <h2>Resultado da Jornada</h2>
+
+            <div class="rank-image">
+                <img id="rank-image" src="" alt="Insígnia do ranking">
+            </div>
+
+            <h3 id="result-name"></h3>
+
+            <p>
+                Saldo de vitórias:
+                <strong id="result-balance"></strong>
+            </p>
+
+            <p>
+                Nível alcançado:
+                <strong id="result-level"></strong>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Ranked Quest © 2026 | Desenvolvido com JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
